@@ -10,6 +10,10 @@ import numpy as np
 
 
 class BoxScore:
+    """
+    Represents a single box score for a team in a game.
+    
+    """
     def __init__(self, team, opponent, points_scored=0, points_allowed=0, field_goals_attempted=0, field_goals_made=0,
                  three_point_attempted=0, three_point_made=0, free_throws_attempted=0, free_throws_made=0,
                  turnovers=0, offensive_rebounds=0, defensive_rebounds=0
