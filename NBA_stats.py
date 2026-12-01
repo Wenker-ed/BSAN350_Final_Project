@@ -92,63 +92,66 @@ class BoxScore:
     offensive rating, defensive rating, net rating, and Dean Oliver's
     Four Factors.
 
+    Will be used to store each game's box score for a team.
+    Loaded in internally in the Team class.
+
     Attributes
     ----------
-        team (str):
+        team : str
             Team name.
 
-        opponent (str):
+        opponent : str
             Opponent team abbreviation.
 
-        points_scored (int):
+        points_scored : int
             Total points scored by the team.
 
-        points_allowed (int):
+        points_allowed : int
             Total points scored by the opponent.
 
-        field_goals_attempted (int):
+        field_goals_attempted : int
             Number of field goal attempts (FGA).
 
-        field_goals_made (int):
+        field_goals_made : int
             Number of field goals made (FGM).
 
-        three_point_attempted (int):
+        three_point_attempted : int
             Number of three-point attempts (3PA).
 
-        three_point_made (int):
+        three_point_made : int
             Number of three-pointers made (3PM).
 
-        free_throws_attempted (int):
+        free_throws_attempted : int
             Number of free throw attempts (FTA).
 
-        free_throws_made (int):
+        free_throws_made : int
             Number of free throws made (FTM).
 
-        turnovers (int):
+        turnovers : int
             Total turnovers committed.
 
-        offensive_rebounds (int):
+        offensive_rebounds : int
             Total offensive rebounds (OREB).
 
-        defensive_rebounds (int):
+        defensive_rebounds : int
             Total defensive rebounds (DREB).
 
-        defensive_rebounds_allowed (int):
+        defensive_rebounds_allowed : int
             Opponent defensive rebounds.
 
-        offensive_rebounds_allowed (int):
+        offensive_rebounds_allowed : int
             Opponent offensive rebounds.
 
-        total_rebounds (int, optional):
+        total_rebounds : int, optional
             Total rebounds (offensive + defensive).
 
-        total_rebounds_allowed (int, optional):
+        total_rebounds_allowed : int, optional
             Total rebounds allowed by the opponent.
 
-        game_id (str, optional):
+        game_id : str, optional
             Unique identifier for the game.
 
-        estimated_possessions (float, optional):
+        estimated_possessions : float, optional
             Estimated number of possessions for the team.
     """
 
@@ -162,64 +165,64 @@ class BoxScore:
 
         Parameters
         ----------
-            team (str):
-                Team name.
+        team : str
+            Team name.
 
-            opponent (str):
-                Opponent team abbreviation.
+        opponent : str
+            Opponent team abbreviation.
 
-            points_scored (int, optional):
-                Points scored by the team.
+        points_scored : int, optional
+            Points scored by the team.
 
-            points_allowed (int, optional):
-                Points scored by the opponent.
+        points_allowed : int, optional
+            Points scored by the opponent.
 
-            field_goals_attempted (int, optional):
-                Total field goal attempts.
+        field_goals_attempted : int, optional
+            Total field goal attempts.
 
-            field_goals_made (int, optional):
-                Total field goals made.
+        field_goals_made : int, optional
+            Total field goals made.
 
-            three_point_attempted (int, optional):
-                Total three-point attempts.
+        three_point_attempted : int, optional
+            Total three-point attempts.
 
-            three_point_made (int, optional):
-                Total three-pointers made.
+        three_point_made : int, optional
+            Total three-pointers made.
 
-            free_throws_attempted (int, optional):
-                Total free throw attempts.
+        free_throws_attempted : int, optional
+            Total free throw attempts.
 
-            free_throws_made (int, optional):
-                Total free throws made.
+        free_throws_made : int, optional
+            Total free throws made.
 
-            turnovers (int, optional):
-                Total turnovers committed.
+        turnovers : int, optional
+            Total turnovers committed.
 
-            offensive_rebounds (int, optional):
-                Total offensive rebounds.
+        offensive_rebounds : int, optional
+            Total offensive rebounds.
 
-            defensive_rebounds (int, optional):
-                Total defensive rebounds.
+        defensive_rebounds : int, optional
+            Total defensive rebounds.
 
-            defensive_rebounds_allowed (int, optional):
-                Opponent defensive rebounds.
+        defensive_rebounds_allowed : int, optional
+            Opponent defensive rebounds.
 
-            offensive_rebounds_allowed (int, optional):
-                Opponent offensive rebounds.
+        offensive_rebounds_allowed : int, optional
+            Opponent offensive rebounds.
 
-        Other Attributes
+        Generated Attributes
         ------
-            total_rebounds (int, optional):
-                Total rebounds (offensive + defensive).
+        total_rebounds : int, optional
+            Total rebounds (offensive + defensive).
 
-            total_rebounds_allowed (int, optional):
-                Total rebounds allowed by the opponent.
+        total_rebounds_allowed : int, optional
+            Total rebounds allowed by the opponent.
 
-            game_id (str, optional):
-                Unique identifier for the game.
+        game_id : str | None
+            Unique identifier for the game.
 
-            estimated_possessions (float, optional):
-                Estimated number of possessions for the team.   
+        estimated_possessions : float
+            Estimated number of possessions for the team.   
 
         Notes
         -----
@@ -233,12 +236,8 @@ class BoxScore:
 
         Raises
         ------
-            Exception:
-                If statistical values fail consistency validation.
-
-        Returns
-        -------
-        None
+        Exception:
+            If statistical values fail consistency validation.
         """
         self.team = team
         self.opponent = opponent
@@ -270,21 +269,18 @@ class BoxScore:
 
         Validation Rules
         ----------
-            - Points cannot be negative.
-            - Field goals made cannot exceed attempts.
-            - Three-pointers made cannot exceed field goals made.
-            - Three-point attempts cannot exceed field goal attempts.
-            - Free throws made cannot exceed attempts.
-            - Rebounds and turnovers cannot be negative.
+        - Points cannot be negative.
+        - Field goals made cannot exceed attempts.
+        - Three-pointers made cannot exceed field goals made.
+        - Three-point attempts cannot exceed field goal attempts.
+        - Free throws made cannot exceed attempts.
+        - Rebounds and turnovers cannot be negative.
 
         Raises
         ------
-            Exception:
-                If any invalid statistical combination exists.
+        Exception:
+            If any invalid statistical combination exists.
 
-        Returns
-        -------
-        None
         """
 
         if self.points_scored < 0 or self.points_allowed < 0:
@@ -326,23 +322,20 @@ class BoxScore:
 
         Formula
         -------
-            Possessions =
-            FGA - OREB + TOV + (0.44 * FTA)
+        Possessions = FGA - OREB + TOV + (0.44 * FTA)
 
         Definitions
         ----------
-            FGA:
-                Field Goal Attempts
+        FGA: Field Goal Attempts
 
-            OREB:
-                Offensive Rebounds
+        OREB: Offensive Rebounds
 
-            TOV:
-                Turnovers
+        TOV: Turnovers
 
-            FTA:
-                Free Throw Attempts
-
+        FTA: Free Throw Attempts
+ 
+        Notes
+        -----
         The 0.44 coefficient estimates the percentage of free
         throw attempts that end a possession.
 
@@ -366,14 +359,14 @@ class GameStats:
 
     Attributes
     ----------
-        team_name (str):
-            Team name.
+    team_name : str
+        Team name.
 
-        box_score (BoxScore):
-            Box score object containing game statistics.
+    box_score : BoxScore
+        Box score object containing game statistics.
 
-        possessions (float):
-            Estimated possessions for the game.
+    possessions : float
+        Estimated possessions for the game.
 
     Examples
     --------
@@ -413,7 +406,7 @@ class GameStats:
         -------
         float:
             Offensive Rating.
-    """
+        """
         return 100 * (self.box_score.points_scored / self.possessions) if self.possessions > 0 else 0
 
     def defensive_rating(self):
@@ -423,9 +416,9 @@ class GameStats:
         Defensive Rating represents how many points
         a team allows per 100 possessions.
 
-        Formula:
-            Defensive Rating =
-            (Points Allowed / Possessions) * 100
+        Formula
+        -----
+        Defensive Rating = (Points Allowed / Possessions) * 100
     
         Returns
         -------
@@ -440,8 +433,9 @@ class GameStats:
 
         Net Rating represents the difference between Offensive Rating and Defensive Rating.
 
-        Formula:
-            Net Rating = Offensive Rating - Defensive Rating
+        Formula
+        -----
+        Net Rating = Offensive Rating - Defensive Rating
 
         Returns
         -------
@@ -455,20 +449,26 @@ class GameStats:
 
         Four Factors are a set of key statistics that help evaluate a team's performance in basketball.
 
-        Four Factors:
-            Effective Field Goal Percentage (eFG%): 
-                The percentage of field goal attempts that result in a made field goal, taking into account the value of three-pointers.
-            Turnover Percentage (TOV%): 
-                The percentage of possessions that end in a turnover.
-            Offensive Rebound Percentage (ORB%): 
-                The percentage of the team's own missed shots that are rebounded by the team.
-            Free Throw Rate (FT Rate): 
-                The ratio of free throws made to field goals attempted, indicating how often a team gets to the free throw line.
-        Formulas:
-            eFG% = (FGM + 0.5 * 3PM) / FGA
-            TOV% = TOV / (FGA + 0.44 * FTA + TOV)
-            ORB% = OREB / (OREB + opponent DREB)
-            FT Rate = FTA / FGA
+        Four Factors
+        -----
+        Effective Field Goal Percentage (eFG%): 
+            The percentage of field goal attempts that result in a made field goal, taking into account the value of three-pointers.
+        Turnover Percentage (TOV%): 
+            The percentage of possessions that end in a turnover.
+        Offensive Rebound Percentage (ORB%): 
+            The percentage of the team's own missed shots that are rebounded by the team.
+        Free Throw Rate (FT Rate): 
+            The ratio of free throws made to field goals attempted, indicating how often a team gets to the free throw line.
+
+        Formulas
+        -----
+        eFG% = (FGM + 0.5 * 3PM) / FGA
+
+        TOV% = TOV / (FGA + 0.44 * FTA + TOV)
+
+        ORB% = OREB / (OREB + opponent DREB)
+
+        FT Rate = FTA / FGA
 
         Returns
         -------
@@ -507,11 +507,12 @@ class GameStats:
         """
         Display a bar chart of Dean Oliver's Four Factors.
 
-        Metrics visualized:
-            - eFG%
-            - TOV%
-            - ORB%
-            - FT Rate
+        Metrics visualized
+        -----
+        - eFG%
+        - TOV%
+        - ORB%
+        - FT Rate
 
         Returns
         -------
@@ -526,11 +527,11 @@ class GameStats:
 
     def plot_net_rating(self):
         """
-        Display a bar chart showing:
-
-            - Offensive Rating
-            - Defensive Rating
-            - Net Rating
+        Display a bar chart of team ratings.
+        -----
+        - Offensive Rating
+        - Defensive Rating
+        - Net Rating
 
         Returns
         -------
@@ -545,13 +546,15 @@ class GameStats:
         """
         Compare advanced statistics against another game.
 
-        Displays:
-            - Net Rating comparison
-            - Four Factor comparison
+        Displays
+        -----
+        - Net Rating comparison
+        - Four Factor comparison
 
-        Parameters:
-            other_team_game (GameStats):
-                Another GameStats object.
+        Parameters
+        ----------
+        other_team_game : GameStats
+            Another GameStats object.
 
         Returns
         -------
@@ -783,7 +786,7 @@ class SeasonStats():
     
         Parameters
         ----------
-        other_team_season (SeasonStats): 
+        other_team_season : SeasonStats 
             The other team's season statistics to compare with.
 
         Returns
@@ -872,7 +875,7 @@ class Team:
 
         Parameters
         ----------
-        box_score (BoxScore): 
+        box_score : BoxScore
             The game to add to the team's list.
 
         Returns
