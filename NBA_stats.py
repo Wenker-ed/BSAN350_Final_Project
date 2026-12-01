@@ -562,8 +562,7 @@ class GameStats:
         -------
         None
         """
-        print(f"Comparing {self.team_name} game against {(self.box_score.opponent)}\n\
-        vs {other_team_game.team_name} game against {(other_team_game.box_score.opponent)}")
+        print(f"Comparing {self.team_name} game against {(self.box_score.opponent)} vs {other_team_game.team_name} game against {(other_team_game.box_score.opponent)}")
         print(
             f"Offensive Rating: {self.offensive_rating():.2f} vs {other_team_game.offensive_rating():.2f}")
         print(
@@ -572,8 +571,10 @@ class GameStats:
             f"Net Rating: {self.net_rating():.2f} vs {other_team_game.net_rating():.2f}")
         team_factors = self.four_factors()
         other_team_factors = other_team_game.four_factors()
-        print(f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f}\n\
-        vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
+        print(
+            f"Four Factors: eFG%: {team_factors[0]:.2f}, TOV%: {team_factors[1]:.2f}, ORB%: {team_factors[2]:.2f}, FT Rate: {team_factors[3]:.2f}")
+        print(
+            f"vs eFG%: {other_team_factors[0]:.2f}, TOV%: {other_team_factors[1]:.2f}, ORB%: {other_team_factors[2]:.2f}, FT Rate: {other_team_factors[3]:.2f}")
         return None
 
 
@@ -801,7 +802,7 @@ class SeasonStats():
         None
         """
         print(
-            f"Comparing {self.team.team_name} {(self.team.season)} vs {other_team_season.team.team_name} {(other_team_season.team.season)}")
+            f"Comparing {self.team.team_name} ({self.team.season}) vs {other_team_season.team.team_name} ({other_team_season.team.season})")
         print(
             f"Offensive Rating: {self.season_offensive_rating():.2f} vs {other_team_season.season_offensive_rating():.2f}")
         print(
@@ -810,8 +811,10 @@ class SeasonStats():
             f"Net Rating: {self.season_net_rating():.2f} vs {other_team_season.season_net_rating():.2f}")
         team_factors = self.season_four_factors()
         other_team_factors = other_team_season.season_four_factors()
-        print(f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f}\n\
-        vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
+        print(
+            f"Four Factors: eFG%: {team_factors[0]:.2f}, TOV%: {team_factors[1]:.2f}, ORB%: {team_factors[2]:.2f}, FT Rate: {team_factors[3]:.2f}")
+        print(
+            f"vs eFG%: {other_team_factors[0]:.2f}, TOV%: {other_team_factors[1]:.2f}, ORB%: {other_team_factors[2]:.2f}, FT Rate: {other_team_factors[3]:.2f}")
         return None
 
 
