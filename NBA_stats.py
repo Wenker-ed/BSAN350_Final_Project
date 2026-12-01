@@ -255,7 +255,8 @@ class BoxScore:
         self.defensive_rebounds_allowed = defensive_rebounds_allowed
         self.offensive_rebounds_allowed = offensive_rebounds_allowed
         self.total_rebounds = self.offensive_rebounds + self.defensive_rebounds
-        self.total_rebounds_allowed = self.offensive_rebounds_allowed + self.defensive_rebounds_allowed
+        self.total_rebounds_allowed = self.offensive_rebounds_allowed + \
+            self.defensive_rebounds_allowed
         self.game_id = None
         self.estimated_possessions = self.possessions()
         self._check_consistency()
@@ -333,7 +334,7 @@ class BoxScore:
         TOV: Turnovers
 
         FTA: Free Throw Attempts
- 
+
         Notes
         -----
         The 0.44 coefficient estimates the percentage of free
@@ -375,6 +376,7 @@ class GameStats:
     >>> stats.net_rating()
     8.7
     """
+
     def __init__(self, team_name, box_score):
         """
         Initialize game-level advanced statistics.
@@ -419,7 +421,7 @@ class GameStats:
         Formula
         -----
         Defensive Rating = (Points Allowed / Possessions) * 100
-    
+
         Returns
         -------
         float:
@@ -560,14 +562,18 @@ class GameStats:
         -------
         None
         """
-        print(f"Comparing {self.team_name} vs {other_team_game.team_name}")
+        print(f"Comparing {self.team_name} game against {(self.box_score.opponent)}\n\
+        vs {other_team_game.team_name} game against {(other_team_game.box_score.opponent)}")
+        print(
+            f"Offensive Rating: {self.offensive_rating():.2f} vs {other_team_game.offensive_rating():.2f}")
+        print(
+            f"Defensive Rating: {self.defensive_rating():.2f} vs {other_team_game.defensive_rating():.2f}")
         print(
             f"Net Rating: {self.net_rating():.2f} vs {other_team_game.net_rating():.2f}")
         team_factors = self.four_factors()
         other_team_factors = other_team_game.four_factors()
-        print(
-            f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f} \
-            vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
+        print(f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f}\n\
+        vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
         return None
 
 
@@ -597,6 +603,7 @@ class SeasonStats():
     >>> season.season_net_rating()
     6.2
     """
+
     def __init__(self, team):
         """
         Initialize season statistics.
@@ -618,9 +625,9 @@ class SeasonStats():
             (wins, losses)
         """
         wins = sum(1 for game in self.team.games
-                    if game.points_scored > game.points_allowed)
-        losses = sum(1 for game in self.team.games 
-                    if game.points_scored < game.points_allowed)
+                   if game.points_scored > game.points_allowed)
+        losses = sum(1 for game in self.team.games
+                     if game.points_scored < game.points_allowed)
         return wins, losses
 
     def season_win_percentage(self):
@@ -650,7 +657,7 @@ class SeasonStats():
             Total season points.
         """
         return sum(game.points_scored for game in self.team.games)
-    
+
     def total_points_allowed(self):
         """
         Calculate total season points allowed.
@@ -783,7 +790,7 @@ class SeasonStats():
         """
         Compares the team's season statistics with another team's season statistics.
         Prints the comparison of Net Rating and Four Factors for both teams.
-    
+
         Parameters
         ----------
         other_team_season : SeasonStats 
@@ -794,14 +801,17 @@ class SeasonStats():
         None
         """
         print(
-            f"Comparing {self.team.team_name} vs {other_team_season.team.team_name}")
+            f"Comparing {self.team.team_name} {(self.team.season)} vs {other_team_season.team.team_name} {(other_team_season.team.season)}")
+        print(
+            f"Offensive Rating: {self.season_offensive_rating():.2f} vs {other_team_season.season_offensive_rating():.2f}")
+        print(
+            f"Defensive Rating: {self.season_defensive_rating():.2f} vs {other_team_season.season_defensive_rating():.2f}")
         print(
             f"Net Rating: {self.season_net_rating():.2f} vs {other_team_season.season_net_rating():.2f}")
         team_factors = self.season_four_factors()
         other_team_factors = other_team_season.season_four_factors()
-        print(
-            f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f} \
-            vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
+        print(f"Four Factors: eFG%:{team_factors[0]:.2f}, TOV%:{team_factors[1]:.2f}, ORB%:{team_factors[2]:.2f}, FT Rate:{team_factors[3]:.2f}\n\
+        vs eFG%:{other_team_factors[0]:.2f}, TOV%:{other_team_factors[1]:.2f}, ORB%:{other_team_factors[2]:.2f}, FT Rate:{other_team_factors[3]:.2f}")
         return None
 
 
@@ -841,6 +851,7 @@ class Team:
     >>> len(lakers.games)
     82
     """
+
     def __init__(self, full_name, season):
         """
         Initialize a Team object.
