@@ -460,7 +460,7 @@ class GameStats:
         Offensive Rebound Percentage (ORB%): 
             The percentage of the team's own missed shots that are rebounded by the team.
         Free Throw Rate (FT Rate): 
-            The ratio of free throws made to field goals attempted, indicating how often a team gets to the free throw line.
+            The ratio of free throws attempted to field goals attempted, indicating how often a team gets to the free throw line.
 
         Formulas
         -----
